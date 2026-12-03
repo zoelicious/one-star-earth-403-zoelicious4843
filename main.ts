@@ -1,8 +1,9 @@
-// One-Star Earth — "gravitasi"
+// One-Star Earth — "elevator"
 // An alien visitor rates Earth one star out of five.
-// The complaint: gravity runs non-stop, like a hotel facility
-// that can never be switched off, and nobody apologises for the fall.
-// A one-star review of a planet whose main amenity has no off switch.
+// The complaint: the lift stops at every floor except the visitor's
+// own, then apologises with a recorded voice that sounds proud of itself.
+// A one-star review of a planet whose lift keeps the guest waiting,
+// so the guest gives up on the lift and the stairs take their time.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join, resolve } from "node:path";
@@ -12,6 +13,6 @@ const root = resolve(here);
 const rawOut = process.env.MAKEFUN_OUTPUT_DIR || join(root, "out");
 const outDir = resolve(rawOut);
 const entry =
-  "Gravity runs all day with no off switch, no pause button, and no one on staff to apologise for it. One star; I would like a refund for the fall.";
+  "The lift stops at every floor except mine, then apologises with a recorded voice that sounds proud of itself. One star; I now take the stairs and the stairs take their time.";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), entry);
