@@ -1,17 +1,18 @@
-// One-Star Earth — 3/3 entry: "safe"
-// The complaint: the room safe locked itself with my passport inside,
-// and now it needs a form signed by a manager who is on holiday.
-// So the passport is enjoying a longer stay than the guest.
-// One-star review: a safe that traps the passport is worse than no safe at all.
+// One-Star Earth — "safe" (3/3)
+// An alien visitor rates Earth one star out of five.
+// The complaint: the room safe locked itself with the visitor's
+// passport inside, and now needs a form signed by a manager
+// who is on holiday, so the passport stays longer than the guest.
+// The verdict is deadpan: no shouting, no exclamation, just one star.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { dirname, join, resolve } from "node:path";
 
-const root = dirname(fileURLToPath(import.meta.url));
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || join(root, "out");
-
-const text =
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here);
+const rawOut = process.env.MAKEFUN_OUTPUT_DIR || join(root, "out");
+const outDir = resolve(rawOut);
+const entry =
   "The room safe locked itself with my passport inside and now needs a form signed by a manager who is on holiday. One star; my passport is enjoying a longer stay than I am.";
-
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), text, "utf8");
+writeFileSync(join(outDir, "entry.txt"), entry);
